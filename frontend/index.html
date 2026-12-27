@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live</title>
+<style>
+:root{--bg:#eef3ee;--ink:#10261b;--pitch:#0f5132;--ball:#b3261e;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:0 12px 24px}
+header{position:sticky;top:0;background:var(--pitch);color:#fff;padding:12px}
+#runs{font:800 3.5rem/1 system-ui;font-variant-numeric:tabular-nums}
+section{margin-top:16px;background:var(--card);padding:12px;border-radius:8px}h2{font-size:1.05rem;margin:0 0 8px}
+ul,ol{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}li{padding:6px 0;border-bottom:1px solid #dde5dd}
+.w{color:var(--ball);font-weight:700}
+input,select,button{font:inherit;padding:9px;border:1px solid #789;border-radius:6px;min-width:0}
+button{background:var(--pitch);color:#fff;border-color:var(--pitch)}:focus-visible{outline:3px solid #e8a317;outline-offset:2px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}form input{flex:1}
+[role=status]{min-height:1.4em}
+</style></head><body>
+<header><div id="team">Waiting for the first ball…</div><div id="runs" aria-live="polite">–</div><div id="meta"></div><div id="conn" role="status">Connecting…</div></header>
+<main>
+<p id="msg" role="status"></p>
+<section aria-labelledby="h0"><h2 id="h0">Account</h2><div id="who">Log in to predict, chat and ask.</div>
+<form id="authf"><input id="name" placeholder="Name (sign up only)" aria-label="Name"><input id="email" type="email" required placeholder="Email" aria-label="Email"><input id="pw" type="password" required minlength="6" placeholder="Password" aria-label="Password"><button value="login">Log in</button><button value="signup">Sign up</button></form></section>
+<section><h2>Ball by ball</h2><ol id="feed"><li>No balls yet.</li></ol></section>
+<section><h2>Predict an over</h2><form id="predf"><select id="inn" aria-label="Innings"><option value="1">Innings 1</option><option value="2">Innings 2</option></select><input id="over" type="number" min="1" max="20" required aria-label="Over number"><select id="bucket" aria-label="Runs in the over"><option>0-5</option><option>6-10</option><option>11+</option></select><button>Predict runs</button></form></section>
+<section><h2>Leaderboard</h2><ol id="board"><li>No predictions yet.</li></ol></section>
+<section><h2>Ask the match</h2><form id="askf"><input id="question" required placeholder="Who is the top scorer?" aria-label="Question"><button>Ask</button></form><p id="answer" role="status"></p></section>
+<section><h2>Fan chat</h2><ul id="chat" aria-live="polite"><li>No messages yet.</li></ul><form id="chatf"><input id="text" required maxlength="300" placeholder="Cheer your team" aria-label="Chat message"><button>Send</button></form></section>
+</main>
+<script type="module" src="/src/main.js"></script></body></html>
