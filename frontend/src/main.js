@@ -28,13 +28,13 @@ function onBall(b){
 }
 function connect(){
   const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?matchId=demo${seq?'&since='+seq:''}`);
-  ws.onopen=()=>{$('conn').textContent='Live';delay=500;chat();board()};
+  ws.onopen=()=>{$('conn').textContent='Live';$('conn').dataset.state='live';delay=500;chat();board()};
   ws.onmessage=e=>{const m=JSON.parse(e.data);
     if(m.type==='ball')onBall(m);
     else if(m.type==='commentary'){const li=$('b'+m.seq);if(li&&balls[m.seq])li.textContent=line(balls[m.seq],m.text)}
     else if(m.type==='chat')say(m);
     else if(m.type==='leaderboard')board()};
-  ws.onclose=()=>{$('conn').textContent='Offline. Reconnecting…';setTimeout(connect,delay);delay=Math.min(delay*2,8000)};
+  ws.onclose=()=>{$('conn').textContent='Offline. Reconnecting…';$('conn').dataset.state='offline';setTimeout(connect,delay);delay=Math.min(delay*2,8000)};
 }
 const seen=new Set();
 const say=m=>{if(!seen.has(m.id)){seen.add(m.id);add('chat',`${m.name}: ${m.text}`)}};
